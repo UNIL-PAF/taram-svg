@@ -38,15 +38,17 @@ app.post('/pdf', (req, res) => {
   const pdfPath = req.body.outputPath + '/' + config.fileName + '.pdf'
   const width = req.body.width || 800
   const heigth = req.body.height || 300
+  const pdfWidth = req.body.pdfWidth || 600
 
   if(config.debug === true){
       console.log("PDF")
       console.log(pdfPath)
-      console.log(req.body)
+      //console.log(req.body)
   }
 
   const svgString = plot.createSvg({...req.body, width: width, height: heigth})
-  const outStream = plot.svgToPdf(svgString, config.rootPath + pdfPath)
+  const pdfHeightWidthRatio = heigth / width
+  const outStream = plot.svgToPdf(svgString, config.rootPath + pdfPath, pdfWidth, pdfHeightWidthRatio)
   res.type('text/plain')
   outStream.on('finish', () => res.send(pdfPath));
 })

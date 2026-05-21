@@ -17,8 +17,10 @@ const jsonParsing = function(key, value) {
     return value;
 }
 
-const svgToPdf = (svgString, pdfPath) => {
-  var doc = new PDFDocument({size: [550,250],
+const svgToPdf = (svgString, pdfPath, pdfWidth, pdfHeightWidthRatio) => {
+  const pdfHeight = Math.round(pdfWidth * pdfHeightWidthRatio)
+
+  const doc = new PDFDocument({size: [pdfWidth, pdfHeight],
         margins : {
             top: 10,
            bottom:10,
