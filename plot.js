@@ -50,9 +50,18 @@ const createSvg = (options) => {
 }
 
 const createPng = (options) => {
-    const canvas = createCanvas(options.width || 1440 , options.height || 720);
-// ECharts can use the Canvas instance created by node-canvas as a container directly
-    const chart = echarts.init(canvas);
+    const width = options.width || 700 //1440;
+    const height = options.height || 350 //720;
+    const zoom = options.zoom || 1
+    const canvas = createCanvas(width, height);
+
+    const chart = echarts.init(canvas, null, {
+        devicePixelRatio: zoom,
+        renderer: 'canvas',
+        width,
+        height,
+    });
+
 
     const echartsOptions = JSON.parse(options.echartsOptions, jsonParsing)
     chart.setOption({...echartsOptions, animation: false});
