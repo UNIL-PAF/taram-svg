@@ -46,11 +46,21 @@ app.post('/pdf', (req, res) => {
       //console.log(req.body)
   }
 
-  const svgString = plot.createSvg({...req.body, width: width, height: heigth})
-  const pdfHeightWidthRatio = heigth / width
-  const outStream = plot.svgToPdf(svgString, config.rootPath + pdfPath, pdfWidth, pdfHeightWidthRatio)
-  res.type('text/plain')
-  outStream.on('finish', () => res.send(pdfPath));
+  try {
+    const svgString = plot.createSvg({...req.body, width: width, height: heigth})
+    const pdfHeightWidthRatio = heigth / width
+    const outStream = plot.svgToPdf(svgString, config.rootPath + pdfPath, pdfWidth, pdfHeightWidthRatio)
+    res.type('text/plain')
+    outStream.on('finish', () => res.send(pdfPath));
+    // without this handler a failing write (e.g. missing directory) crashes the whole server
+    outStream.on('error', (err) => {
+      console.error(err)
+      if (!res.headersSent) res.status(500).send('Could not write pdf [' + pdfPath + ']: ' + err.message)
+    });
+  } catch (err) {
+    console.error(err)
+    res.status(500).type('text/plain').send('Could not create pdf: ' + err.message)
+  }
 })
 
 app.post('/svg', (req, res) => {

@@ -27,7 +27,7 @@ const svgToPdf = (svgString, pdfPath, pdfWidth, pdfHeightWidthRatio) => {
             left: 10,
           right: 10
         }})
-  outStream = fs.createWriteStream(pdfPath)
+  const outStream = fs.createWriteStream(pdfPath)
   SVGtoPDF(doc, svgString, 0, 0);
   doc.pipe(outStream);
   doc.end();
